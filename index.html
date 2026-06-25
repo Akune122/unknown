@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASYNC_OVERSIGHT_LOG_00.html</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="fade-overlay"></div>
+
+    <div class="crt-overlay"></div>
+    <div class="vignette"></div>
+
+    <div id="intro">
+        <h1>NIVEAU 0 : "THE LOBBY"</h1>
+        <button id="start-btn">ENTRER DANS L'ESPACE</button>
+    </div>
+
+    <div id="dialogue-box">
+        <p id="dialogue-text"></p>
+        <div id="dialogue-options"></div>
+    </div>
+
+    <div class="hud">
+        <p id="hud-status">REC • ID_0992</p>
+        <p id="timer">00:00:00</p>
+        <p id="hud-env" style="margin-top: 10px; font-size: 12px; color: #a49556;">Espace : Non-Euclidien</p>
+    </div>
+
+    <div class="hud-right">
+        <p class="danger-alert">ALERTE : ISOLEMENT CRITIQUE</p>
+        <p id="sanity" style="font-size: 12px;">SANTÉ MENTALE : 99.8%</p>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="spaceCanvas"></canvas>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: crosshair;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #0b0b08;
+    font-family: 'Courier New', Courier, monospace;
+    color: #dbca85;
+}
+
+/* --- NOUVEAU : Rideau noir de transition --- */
+#fade-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    opacity: 0;
+    z-index: 90;
+    pointer-events: none;
+    transition: opacity 2.5s ease-in-out;
+}
+
+#fade-overlay.blackout {
+    opacity: 1;
+}
+
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.95) 95%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+#dialogue-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(7, 7, 5, 0.95);
+    border: 1px solid #dbca85;
+    padding: 40px;
+    text-align: center;
+    z-index: 20;
+    min-width: 320px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+#dialogue-box.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#dialogue-text {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+}
+
+.dialogue-btn {
+    background: transparent;
+    border: 1px solid #dbca85;
+    color: #dbca85;
+    padding: 8px 24px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin: 0 10px;
+    transition: all 0.2s ease;
+}
+
+.dialogue-btn:hover {
+    background: #dbca85;
+    color: #0b0b08;
+}
+
+#canvas-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+canvas {
+    filter: blur(0.6px) contrast(1.2);
+}
+
+.hud {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    z-index: 4;
+    letter-spacing: 2px;
+    text-shadow: 0 0 5px #dbca85;
+    pointer-events: none;
+}
+
+.hud-right {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 4;
+    text-align: right;
+    pointer-events: none;
+}
+
+.danger-alert {
+    color: #ff3333;
+    animation: blink 1s infinite;
+}
+
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-color: #0b0b08;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 2s ease;
+}
+
+#intro h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+    animation: glitch 1s infinite;
+}
+
+#intro button {
+    background: transparent;
+    border: 1px solid #dbca85;
+    color: #dbca85;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+
+#intro button:hover {
+    background: #dbca85;
+    color: #0b0b08;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+@keyframes glitch {
+    0% { transform: translate(0) }
+    20% { transform: translate(-2px, 2px) }
+    40% { transform: translate(-2px, -2px) }
+    60% { transform: translate(2px, 2px) }
+    80% { transform: translate(2px, -2px) }
+    100% { transform: translate(0) }
+}
